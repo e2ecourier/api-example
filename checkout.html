@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bike checkout · E2E Courier</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      color: #10264a;
+      background: #f4f6fb;
+    }
+    header {
+      border-bottom: 1px solid #dce3ee;
+      background: white;
+    }
+    nav,
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 22px 5vw;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+    strong {
+      color: #253282;
+    }
+    strong span {
+      color: #ef541c;
+    }
+    small {
+      font-size: 12px;
+      color: #395484;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    nav small {
+      background: #fff0e5;
+      color: #963911;
+      border-radius: 40px;
+      padding: 5px 12px;
+    }
+    h1 {
+      margin: 24px 0 4px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: #51637f;
+      margin: 10px 0 24px;
+    }
+    main > div {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    section,
+    aside {
+      min-width: 0;
+      border-radius: 19px;
+      background: white;
+      border: 1px solid #dde3ee;
+      padding: clamp(19px, 3vw, 30px);
+    }
+    aside {
+      background: #0d1c3e;
+      color: white;
+    }
+    aside small {
+      color: #90b4fc;
+    }
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 19px 0 26px;
+    }
+    li {
+      margin-left: 6px;
+      position: relative;
+      padding: 0 0 20px 25px;
+      border-left: 2px dotted #a4b2ce;
+    }
+    li:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+    li:before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: -7px;
+      background: white;
+      border: 3px solid #243b96;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    li:last-child:before {
+      border-color: #f26523;
+      left: -5px;
+    }
+    li span {
+      display: block;
+      color: #63718b;
+      font-size: 14px;
+    }
+    label,
+    dt {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    select,
+    button {
+      width: 100%;
+      padding: 13px 14px;
+      font: inherit;
+      border-radius: 10px;
+      margin: 7px 0 0;
+    }
+    select {
+      border: 1px solid #c4cfe0;
+      background: white;
+      color: inherit;
+    }
+    button {
+      background: #27368c;
+      color: white;
+      font-weight: 650;
+      border: 0;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    button:hover {
+      background: #182461;
+    }
+    section p {
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-top: 17px;
+      border-top: 1px solid #e1e7f1;
+    }
+    dd {
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0;
+    }
+    pre {
+      font:
+        13px/1.8 ui-monospace,
+        monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #c0d6ff;
+      max-height: 450px;
+      overflow: auto;
+      margin-bottom: 0;
+    }
+    #status {
+      font-weight: 600;
+      color: #294487;
+      overflow-wrap: anywhere;
+    }
+    #status.error {
+      color: #ac3428;
+    }
+    a {
+      color: #253282;
+    }
+    @media (max-width: 760px) {
+      main > div {
+        grid-template-columns: 1fr;
+      }
+      nav small {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong>END<span>2</span>END &nbsp; Courier</strong
+      ><small>Sandbox · Test data</small>
+    </nav>
+  </header>
+  <main>
+    <h1>Book a bike delivery</h1>
+    <p>Try a checkout in Nairobi. No real riders or payments are involved.</p>
+    <div>
+      <section>
+        <h2>Sealed parcel · 1.2 kg</h2>
+        <ol>
+          <li>Westlands<span>Pickup · Example shop</span></li>
+          <li>Parklands<span>Drop-off · Example reception</span></li>
+        </ol>
+        <label for="scenario">How will the shopper pay?</label>
+        <select id="scenario">
+          <option value="prepaid">Prepaid in full</option>
+          <option value="cod">Cash on delivery · Full deposit</option>
+          <option value="split">Cash on delivery · Two deposits</option>
+          <option value="refused">Cash on delivery · Buyer refuses</option>
+          <option value="mpesa">Pay the shop · M-Pesa</option>
+          <option value="card">Pay the shop · Card</option>
+        </select>
+        <p id="hint"></p>
+        <dl>
+          <dt>Transport charged to shop</dt>
+          <dd id="fee">—</dd>
+          <dt>Rider cash instruction</dt>
+          <dd id="cash">—</dd>
+          <dt>Due directly to shop</dt>
+          <dd id="merchant">—</dd>
+        </dl>
+        <button id="action">Get a quote</button>
+        <p id="status" role="status"></p>
+      </section>
+      <aside>
+        <small>Server activity</small>
+        <h2>API calls</h2>
+        <pre id="trace">
+Get a quote to follow the OAuth exchange and delivery requests here.</pre>
+      </aside>
+    </div>
+    <p>
+      <a href="https://portal.end2endcourier.com/developers#reference"
+        >API reference</a
+      >
+      &nbsp; · &nbsp;
+      <a href="https://portal.end2endcourier.com/developers#diagrams"
+        >Sequence diagrams</a
+      >
+    </p>
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const scenario = el("scenario"),
+      button = el("action"),
+      statusBox = el("status");
+    let id;
+    function reset() {
+      id = undefined;
+      button.textContent = "Get a quote";
+      statusBox.textContent = "";
+      statusBox.className = "";
+      for (const field of ["cash", "fee", "merchant"])
+        el(field).textContent = "—";
+      el("hint").textContent =
+        scenario.value === "prepaid"
+          ? "The shop has received the full KES 2,250."
+          : "The shopper paid KES 500 of KES 2,250. KES 1,750 remains due at the door.";
+      el("trace").textContent =
+        "Get a quote to follow the OAuth exchange and delivery requests here.";
+    }
+    reset();
+    scenario.onchange = reset;
+    button.onclick = async () => {
+      const booking = Boolean(id);
+      button.disabled = scenario.disabled = true;
+      statusBox.textContent = booking
+        ? "Booking and simulating the test ride…"
+        : "Checking sandbox access and pricing…";
+      statusBox.className = "";
+      try {
+        const url = booking ? "/book/" + id : "/quote/" + scenario.value;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "X-Demo": "checkout" },
+        });
+        const data = await response.json();
+        el("trace").textContent = (data.lines || []).join("\n");
+        if (!response.ok) throw Error(data.error);
+        if (!booking) {
+          id = data.id;
+          const money = (n) => "KES " + n.toFixed(2);
+          el("fee").textContent = money(data.summary.transportKES);
+          el("cash").textContent = money(data.summary.riderCashKES);
+          el("merchant").textContent = money(data.summary.merchantDueKES);
+          statusBox.textContent =
+            "Confirm by " +
+            new Date(data.summary.expires).toLocaleTimeString() +
+            ". Order " +
+            data.summary.reference;
+          button.textContent = "Confirm and simulate delivery";
+        } else {
+          const result = data.result;
+          statusBox.textContent = [
+            result.status,
+            "Cash " + result.cash,
+            result.merchant && "Payment " + result.merchant,
+            "Settlement " + result.settlement,
+            result.delivery,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+            .replaceAll("_", " ");
+          id = undefined;
+          button.textContent = "Quote another order";
+        }
+      } catch (error) {
+        statusBox.className = "error";
+        statusBox.textContent =
+          error.message +
+          (booking ? " Check the order before starting over." : "");
+        button.textContent = booking ? "Retry the same order" : "Try again";
+      } finally {
+        button.disabled = scenario.disabled = false;
+      }
+    };
+  </script>
+</html>
