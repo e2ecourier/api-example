@@ -26,21 +26,24 @@ const fixture = {
   CLIENT_SECRET: "sk_test_placeholder",
 };
 const quiet = () => {};
-test("refuse unknown hosts before sending credentials", async () => {
-  await assert.rejects(
-    connect(
-      "check",
-      { ...fixture, SANDBOX_URL: "https://example.org" },
-      () => assert.fail("Network access"),
-      quiet,
-    ),
-    /listed E2E sandbox/,
-  );
+test("reject production and unknown hosts before sending credentials", async () => {
+  for (const SANDBOX_URL of [
+    "https://api.end2endcourier.com",
+    "https://example.org",
+  ]) {
+    let calls = 0;
+    await assert.rejects(
+      connect("check", { ...fixture, SANDBOX_URL }, () => calls++, quiet),
+      /sandbox example/,
+    );
+    assert.equal(calls, 0);
+  }
 });
 
 function mockApi(calls, enabled = true) {
   return async (url, options) => {
     assert.equal(options.redirect, "error");
+    assert.equal(new URL(url).origin, "https://sandbox.end2endcourier.com");
     const path = new URL(url).pathname;
     calls.push({ path, ...options });
     if (path === "/oauth/token") {
