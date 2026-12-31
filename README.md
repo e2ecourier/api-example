@@ -14,7 +14,7 @@ cd api-example
 node --test example.test.mjs
 ```
 
-In **Partner API → API access**, apply with your business name and use case. After an administrator approves the application, choose **Generate client secret**. Save the secret immediately. It is displayed once.
+In **Partner API → API access**, apply once with your business name and use case. If your application is already approved, skip this step. Choose **Sandbox keys → Generate client secret**. Save the secret immediately. It is displayed once.
 
 Supply the two values to your **Node process** through your secret store or a private local file named `.env` in this folder. Replace the placeholders below. Never commit this file or send credentials to a browser, chat or support ticket.
 
@@ -23,7 +23,7 @@ CLIENT_ID=replace_with_sandbox_client_id
 CLIENT_SECRET=replace_with_sandbox_client_secret
 ```
 
-The preferred sandbox is `https://sandbox.end2endcourier.com`. If the [API reference](https://portal.end2endcourier.com/developers#reference) shows HTTPS pending, add `SANDBOX_URL=https://end2endcourier-sandbox.web.app` to the same file. Both addresses serve the same isolated test shop. The example rejects other hosts and redirects.
+This example only calls `https://sandbox.end2endcourier.com`. No URL setting is required. If you set `SANDBOX_URL` for an earlier version, remove it. The example rejects other hosts and redirects.
 
 ## 2. Check access and start the checkout
 
@@ -85,3 +85,9 @@ sequenceDiagram
 ```
 
 **Keep this demo local.** The shop has no user authentication or persistent storage. In a real integration, authenticate the shopper, store the exact body and retry key before sending, reconcile uncertain results by `external_order_id`, and reuse valid tokens. Confirm merchant payments only after verifying the matching provider transaction. All payment confirmations and rider events here are simulations. Keep the request ID for support and exclude tokens, secrets and personal data.
+
+## 5. Move your own backend to production
+
+One approval covers both environments for customers. In [API access](https://portal.end2endcourier.com/developers#production), choose **Production keys → Generate live secret**. Keep the live credentials in your backend’s secret store. This demo cannot dispatch live orders.
+
+Use `https://api.end2endcourier.com` in your own backend. Verify HTTPS, exchange the live credentials at `POST /oauth/token` and check `GET /v1/partners/account` for `production` and `partner_wallet` before booking. Live bookings are prepaid bike deliveries only. Fund the shop wallet first. A successful booking charges the fare and dispatches a rider. Keep cash collection and merchant payment at delivery in the sandbox.
