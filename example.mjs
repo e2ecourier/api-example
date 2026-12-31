@@ -2,8 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline/promises";
 
-const primary = "https://sandbox.end2endcourier.com";
-const alternate = "https://end2endcourier-sandbox.web.app";
+const sandbox = "https://sandbox.end2endcourier.com";
 const api = "/v1/partners";
 const balance = 225000 - 50000; // KES 2,250 order less KES 500 already paid
 export const scenarios = [
@@ -29,9 +28,9 @@ export async function connect(
   send = fetch,
   log = console.log,
 ) {
-  const { CLIENT_ID, CLIENT_SECRET, SANDBOX_URL = primary } = env;
-  if (![primary, alternate].includes(SANDBOX_URL))
-    throw Error("Choose a listed E2E sandbox URL.");
+  const { CLIENT_ID, CLIENT_SECRET, SANDBOX_URL = sandbox } = env;
+  if (SANDBOX_URL !== sandbox)
+    throw Error(`Use ${sandbox} for this sandbox example.`);
   if (!/^sb_[\w-]+$/.test(CLIENT_ID) || !/^sk_test_[\w-]+$/.test(CLIENT_SECRET))
     throw Error(
       "Set CLIENT_ID and CLIENT_SECRET from the approved sandbox application.",
